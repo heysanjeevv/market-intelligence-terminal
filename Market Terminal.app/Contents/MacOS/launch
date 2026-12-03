@@ -1,0 +1,18 @@
+#!/bin/bash
+# Starts the desktop ticker. Lives inside market-terminal/; finds the backend relative to itself.
+HERE="$(cd "$(dirname "$0")/../../.." && pwd)"
+STATE="$HOME/.market-terminal"; mkdir -p "$STATE"
+PIDFILE="$STATE/desktop.pid"
+# single instance: stop a previous run of this app only (by recorded PID)
+if [ -f "$PIDFILE" ] && kill -0 "$(cat "$PIDFILE")" 2>/dev/null; then kill "$(cat "$PIDFILE")"; sleep 1; fi
+cd "$HERE/backend" || exit 1
+echo $$ > "$PIDFILE"
+if [ ! -x ./.venv/bin/python ] || [ ! -f ../desktop/dist/ticker.html ]; then
+  osascript -e 'display alert "Market Terminal is not installed yet" message "Open Terminal in the project folder and run:  bash install.sh"' >/dev/null 2>&1
+  exit 1
+fi
+# On Apple Silicon force native arm64 (the venv's compiled libraries are arm64); Intel Macs run as-is.
+if [ "$(sysctl -n hw.optional.arm64 2>/dev/null)" = "1" ]; then
+  exec /usr/bin/arch -arm64 ./.venv/bin/python desktop_app.py >> "$STATE/desktop.log" 2>&1
+fi
+exec ./.venv/bin/python desktop_app.py >> "$STATE/desktop.log" 2>&1
