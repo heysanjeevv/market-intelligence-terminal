@@ -1,0 +1,24 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# Node / build output
+node_modules/
+desktop/dist/
+dist/
+build/
+*.spec
+desktop/src-tauri/target/
+desktop/src-tauri/binaries/
+# Local config and secrets — never commit
+.env
+.env.*
+!.env.example
+*.sqlite3
+*.db
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+.claude/
