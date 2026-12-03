@@ -1,0 +1,6 @@
+{
+  "_note": "Only feeds with \"authorized\": true are fetched. Set it only for feeds whose terms permit your use. kind: news | exchange_filing. Optional symbols: [..] to tag every item from a company-specific feed.",
+  "feeds": [
+    { "name": "Example publisher RSS (disabled)", "url": "https://example.com/markets.rss", "kind": "news", "authorized": false }
+  ]
+}
